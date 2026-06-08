@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://om6k6bw5jxwc"]
+
+[ext_resource type="Texture2D" uid="uid://xpopv4gl5xpf" path="res://assets/textures/grate.png" id="1_hkem7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hkem7"]
+size = Vector2(10, 16)
+
+[node name="Grate" type="StaticBody2D"]
+collision_layer = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-1, -8)
+texture = ExtResource("1_hkem7")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_hkem7")

@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://b2tylc8qd3ucc"]
+
+[ext_resource type="Script" uid="uid://bq47gfw86b26q" path="res://scripts/shape_item.gd" id="1_rd606"]
+[ext_resource type="PackedScene" uid="uid://rslfqrmx5bh8" path="res://scenes/ball_player_2.tscn" id="2_dm56d"]
+[ext_resource type="Shader" uid="uid://drmqe8u2e1sey" path="res://scripts/shaders/glow.gdshader" id="2_kyq3j"]
+[ext_resource type="Texture2D" uid="uid://c65bl5huqlw81" path="res://assets/textures/ball_icon.png" id="3_jv10q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jv10q"]
+shader = ExtResource("2_kyq3j")
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/frequency = 0.35
+shader_parameter/highlight_speed = 6.0
+shader_parameter/highlight_width = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jv10q"]
+
+[node name="ShapeItem" type="Area2D"]
+script = ExtResource("1_rd606")
+shape = ExtResource("2_dm56d")
+texture = ExtResource("3_jv10q")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_jv10q")
+texture = ExtResource("3_jv10q")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jv10q")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

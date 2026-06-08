@@ -1,0 +1,116 @@
+[gd_scene load_steps=12 format=3 uid="uid://cvkudfyypial4"]
+
+[ext_resource type="Script" uid="uid://dahehfbmn11y3" path="res://scripts/button.gd" id="1_mi6dp"]
+[ext_resource type="Texture2D" uid="uid://cd78uut26075m" path="res://assets/textures/ground_button_head.png" id="2_1bdt2"]
+[ext_resource type="Texture2D" uid="uid://icmw2ox861ko" path="res://assets/textures/ground_button_base.png" id="2_i7y4x"]
+[ext_resource type="Texture2D" uid="uid://cq8m0vxkld275" path="res://assets/textures/sphere_ground_button_head.png" id="3_8m7bo"]
+[ext_resource type="Texture2D" uid="uid://cs613cu7ab2uh" path="res://assets/textures/ground_button_base_color.png" id="4_8m7bo"]
+[ext_resource type="Texture2D" uid="uid://mqp3x7wnrryu" path="res://assets/textures/player_button_head.png" id="4_t81cg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7y4x"]
+size = Vector2(14, 6)
+
+[sub_resource type="Animation" id="Animation_1bdt2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Base:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -5)]
+}
+
+[sub_resource type="Animation" id="Animation_8m7bo"]
+resource_name = "down"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.258818, 0.258818),
+"update": 0,
+"values": [Vector2(0, -5), Vector2(0, -3.5)]
+}
+
+[sub_resource type="Animation" id="Animation_i7y4x"]
+resource_name = "up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Base:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1bdt2"]
+_data = {
+&"RESET": SubResource("Animation_1bdt2"),
+&"down": SubResource("Animation_8m7bo"),
+&"up": SubResource("Animation_i7y4x")
+}
+
+[node name="Button" type="Area2D"]
+script = ExtResource("1_mi6dp")
+square_texture = ExtResource("2_1bdt2")
+ball_texture = ExtResource("3_8m7bo")
+player_texture = ExtResource("4_t81cg")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_i7y4x")
+
+[node name="Base" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("2_i7y4x")
+
+[node name="Line" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("4_8m7bo")
+
+[node name="Head" type="Sprite2D" parent="."]
+position = Vector2(0, -5)
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1bdt2")
+}
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

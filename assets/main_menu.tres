@@ -1,0 +1,41 @@
+[gd_resource type="Theme" load_steps=10 format=3 uid="uid://v2xhedle3shr"]
+
+[ext_resource type="FontFile" uid="uid://dvi3njkg60hag" path="res://assets/fonts/ska_cubic01_75_ce/SKA_cubic01_75_CE - Copia.TTF" id="1_xsmvr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ekxnf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bqqt6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wu84c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ln24"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rtw2f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xsmvr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ki41s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdqr8"]
+
+[resource]
+Button/colors/font_color = Color(0.606626, 0.606626, 0.606626, 1)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.607843, 0.607843, 0.607843, 1)
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_xsmvr")
+Button/styles/disabled = SubResource("StyleBoxEmpty_ekxnf")
+Button/styles/focus = SubResource("StyleBoxEmpty_bqqt6")
+Button/styles/hover = SubResource("StyleBoxEmpty_wu84c")
+Button/styles/normal = SubResource("StyleBoxEmpty_8ln24")
+Button/styles/pressed = SubResource("StyleBoxEmpty_rtw2f")
+LineEdit/colors/font_color = Color(0.463587, 0.463586, 0.463587, 1)
+LineEdit/colors/font_selected_color = Color(1, 1, 1, 1)
+LineEdit/colors/selection_color = Color(0.5, 0.5, 0.5, 1)
+LineEdit/fonts/font = ExtResource("1_xsmvr")
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_xsmvr")
+LineEdit/styles/normal = SubResource("StyleBoxEmpty_ki41s")
+LineEdit/styles/read_only = SubResource("StyleBoxEmpty_hdqr8")

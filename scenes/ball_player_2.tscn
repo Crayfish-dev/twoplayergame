@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://rslfqrmx5bh8"]
+
+[ext_resource type="Script" uid="uid://cd7ujvov7nsvw" path="res://scripts/ball_player_2.gd" id="1_83xk8"]
+[ext_resource type="Texture2D" uid="uid://dnyfxivhusm0x" path="res://assets/textures/player2_ball.png" id="1_ks7jn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8vgc8"]
+radius = 11.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ks7jn"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="BallPlayer2" type="RigidBody2D"]
+script = ExtResource("1_83xk8")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8vgc8")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_ks7jn")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_ks7jn")

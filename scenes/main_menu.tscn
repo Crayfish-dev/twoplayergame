@@ -1,0 +1,92 @@
+[gd_scene load_steps=5 format=3 uid="uid://cx12ly3nm2p5e"]
+
+[ext_resource type="Script" uid="uid://2jtmuwnqagk6" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Theme" uid="uid://v2xhedle3shr" path="res://assets/main_menu.tres" id="1_ekxnf"]
+[ext_resource type="Shader" uid="uid://bdfhuoxwyyf38" path="res://scripts/shaders/screen_shader.gdshader" id="1_l6cm7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekxnf"]
+shader = ExtResource("1_l6cm7")
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/scan_line_amount = 0.5
+shader_parameter/warp_amount = 0.2
+shader_parameter/noise_amount = 0.01
+shader_parameter/interference_amount = 0.2
+shader_parameter/grille_amount = 0.05
+shader_parameter/grille_size = 2.5
+shader_parameter/vignette_amount = 0.6
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/aberation_amount = 0.5
+shader_parameter/roll_line_amount = 0.05
+shader_parameter/roll_speed = 0.5
+shader_parameter/scan_line_strength = -6.0
+shader_parameter/pixel_strength = -2.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bqqt6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HostGameButton" type="Button" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.144097
+anchor_right = 0.144097
+offset_left = 634.0
+offset_top = 343.0
+offset_right = 1034.0
+offset_bottom = 395.0
+theme = ExtResource("1_ekxnf")
+text = "Host Game"
+metadata/_edit_use_anchors_ = true
+
+[node name="JoinGameButton" type="Button" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.111979
+anchor_right = 0.111979
+offset_left = 785.0
+offset_top = 387.0
+offset_right = 965.0
+offset_bottom = 439.0
+theme = ExtResource("1_ekxnf")
+text = "Join Game"
+metadata/_edit_use_anchors_ = true
+
+[node name="Code" type="LineEdit" parent="CanvasLayer/JoinGameButton"]
+layout_mode = 0
+offset_left = -122.0
+offset_right = 134.0
+offset_bottom = 63.0
+theme = ExtResource("1_ekxnf")
+placeholder_text = "Code /_"
+
+[node name="ExitGameButton" type="Button" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.277778
+anchor_right = 0.00868056
+offset_left = 856.0
+offset_top = 432.0
+offset_right = 1230.0
+offset_bottom = 484.0
+theme = ExtResource("1_ekxnf")
+text = "Exit"
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_ekxnf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="CanvasLayer/HostGameButton" to="." method="_on_host_game_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/JoinGameButton" to="." method="_on_join_game_button_pressed"]
+[connection signal="text_submitted" from="CanvasLayer/JoinGameButton/Code" to="." method="_on_code_text_submitted"]
+[connection signal="pressed" from="CanvasLayer/ExitGameButton" to="." method="_on_exit_game_button_pressed"]

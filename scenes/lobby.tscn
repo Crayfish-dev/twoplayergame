@@ -1,0 +1,236 @@
+[gd_scene load_steps=16 format=3 uid="uid://bvaynwr7arvgb"]
+
+[ext_resource type="Script" uid="uid://cd0bx4nfaguok" path="res://scripts/lobby.gd" id="1_nqcc7"]
+[ext_resource type="Shader" uid="uid://bdfhuoxwyyf38" path="res://scripts/shaders/screen_shader.gdshader" id="1_o1atq"]
+[ext_resource type="FontFile" uid="uid://dvi3njkg60hag" path="res://assets/fonts/ska_cubic01_75_ce/SKA_cubic01_75_CE - Copia.TTF" id="2_5gu6x"]
+[ext_resource type="Texture2D" uid="uid://fjt88w2rb8fh" path="res://assets/textures/player1HD.png" id="2_ncsg4"]
+[ext_resource type="Theme" uid="uid://v2xhedle3shr" path="res://assets/main_menu.tres" id="3_q60fs"]
+[ext_resource type="Texture2D" uid="uid://cedn77a7d2ssd" path="res://assets/textures/swap_normal.png" id="5_apkv3"]
+[ext_resource type="Texture2D" uid="uid://cmbkjljvk5h8i" path="res://assets/textures/swap_hover.png" id="6_omrgh"]
+[ext_resource type="Texture2D" uid="uid://dao42qejnxor4" path="res://assets/textures/player2HD.png" id="7_omrgh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q60fs"]
+font = ExtResource("2_5gu6x")
+
+[sub_resource type="LabelSettings" id="LabelSettings_apkv3"]
+font = ExtResource("2_5gu6x")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5gu6x"]
+font = ExtResource("2_5gu6x")
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqcc7"]
+font = ExtResource("2_5gu6x")
+
+[sub_resource type="LabelSettings" id="LabelSettings_omrgh"]
+font = ExtResource("2_5gu6x")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_ncsg4"]
+font = ExtResource("2_5gu6x")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5gu6x"]
+shader = ExtResource("1_o1atq")
+shader_parameter/resolution = Vector2(1280, 720)
+shader_parameter/scan_line_amount = 0.5
+shader_parameter/warp_amount = 0.2
+shader_parameter/noise_amount = 0.01
+shader_parameter/interference_amount = 0.2
+shader_parameter/grille_amount = 0.05
+shader_parameter/grille_size = 2.5
+shader_parameter/vignette_amount = 0.6
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/aberation_amount = 0.5
+shader_parameter/roll_line_amount = 0.05
+shader_parameter/roll_speed = 0.5
+shader_parameter/scan_line_strength = -6.0
+shader_parameter/pixel_strength = -2.0
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nqcc7")
+player_1_texture = ExtResource("2_ncsg4")
+player_2_texture = ExtResource("7_omrgh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="IpLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -567.0
+offset_top = -285.0
+offset_right = 121.0
+offset_bottom = -181.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "text goes here btw"
+label_settings = SubResource("LabelSettings_q60fs")
+
+[node name="PortLabel" type="Label" parent="CanvasLayer"]
+offset_left = 11.0
+offset_top = 16.0
+offset_right = 93.0
+offset_bottom = 42.0
+text = "port here"
+label_settings = SubResource("LabelSettings_apkv3")
+
+[node name="LilLabel" type="Label" parent="CanvasLayer"]
+offset_left = 625.0
+offset_top = 148.0
+offset_right = 849.0
+offset_bottom = 174.0
+rotation = -0.0940511
+text = "tell your friend this code!"
+label_settings = SubResource("LabelSettings_5gu6x")
+
+[node name="Players" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.0
+offset_top = -127.0
+offset_right = -54.0
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+text = "1/2 players"
+label_settings = SubResource("LabelSettings_nqcc7")
+
+[node name="StartButton" type="Button" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -42.0
+offset_right = 102.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_q60fs")
+text = "Start Game"
+
+[node name="LeaveButton" type="Button" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = 28.0
+offset_right = 108.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme = ExtResource("3_q60fs")
+text = "Leave Game"
+
+[node name="TipLabel" type="Button" parent="CanvasLayer"]
+offset_left = 987.0
+offset_top = 606.0
+offset_right = 1123.0
+offset_bottom = 658.0
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("3_q60fs")
+text = "COPY:  "
+
+[node name="GameCodeLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -246.0
+offset_top = 35.0
+offset_right = 110.0
+offset_bottom = 87.0
+grow_horizontal = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Code goes here btw"
+label_settings = SubResource("LabelSettings_omrgh")
+
+[node name="Swap" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 536.0
+offset_top = 426.0
+offset_right = 576.0
+offset_bottom = 466.0
+
+[node name="SwapButton" type="TextureButton" parent="CanvasLayer/Swap"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 9.0
+offset_right = 6.0
+offset_bottom = 25.0
+scale = Vector2(5, 5)
+texture_normal = ExtResource("5_apkv3")
+texture_pressed = ExtResource("6_omrgh")
+texture_hover = ExtResource("6_omrgh")
+texture_disabled = ExtResource("5_apkv3")
+texture_focused = ExtResource("6_omrgh")
+
+[node name="ClientIcon" type="TextureRect" parent="CanvasLayer/Swap"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -27.0
+offset_right = 112.0
+offset_bottom = 21.0
+scale = Vector2(3, 3)
+texture = ExtResource("7_omrgh")
+
+[node name="HostIcon" type="TextureRect" parent="CanvasLayer/Swap"]
+layout_mode = 0
+offset_left = -152.0
+offset_top = -23.0
+offset_right = -120.0
+offset_bottom = 25.0
+scale = Vector2(3, 3)
+texture = ExtResource("2_ncsg4")
+
+[node name="Client" type="Label" parent="CanvasLayer/Swap"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 126.0
+offset_right = 173.0
+offset_bottom = 152.0
+text = "Client"
+label_settings = SubResource("LabelSettings_ncsg4")
+
+[node name="Host" type="Label" parent="CanvasLayer/Swap"]
+layout_mode = 0
+offset_left = -123.0
+offset_top = 126.0
+offset_right = -75.0
+offset_bottom = 152.0
+text = "Host"
+label_settings = SubResource("LabelSettings_ncsg4")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_5gu6x")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[connection signal="pressed" from="CanvasLayer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/LeaveButton" to="." method="_on_leave_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/TipLabel" to="." method="_on_tip_label_pressed"]
+[connection signal="pressed" from="CanvasLayer/Swap/SwapButton" to="." method="_on_swap_button_pressed"]

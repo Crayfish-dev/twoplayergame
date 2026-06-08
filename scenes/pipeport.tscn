@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://d23dtg47ums0m"]
+
+[ext_resource type="Script" uid="uid://5vusuuit72mq" path="res://scripts/pipeport.gd" id="1_1l6pq"]
+[ext_resource type="Texture2D" uid="uid://b7ph5ukpdsg37" path="res://assets/textures/pipe-port.png" id="1_t8j4i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t8j4i"]
+size = Vector2(2, 20)
+
+[node name="Pipeport" type="Area2D"]
+script = ExtResource("1_1l6pq")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 67
+position = Vector2(-7, -5)
+texture = ExtResource("1_t8j4i")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(8, 1)
+shape = SubResource("RectangleShape2D_t8j4i")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

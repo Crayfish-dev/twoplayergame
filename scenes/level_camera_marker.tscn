@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://5i1bwujticnk"]
+
+[ext_resource type="Script" uid="uid://bwyw81yr260ea" path="res://scripts/level_camera_marker.gd" id="1_mii65"]
+
+[node name="LevelCameraMarker" type="Marker2D"]
+script = ExtResource("1_mii65")

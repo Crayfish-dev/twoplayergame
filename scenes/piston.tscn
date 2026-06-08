@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://ca2ddnfi4nr8m"]
+
+[ext_resource type="Script" uid="uid://bvpgwq1n41rrs" path="res://scripts/piston.gd" id="1_m152t"]
+[ext_resource type="Texture2D" uid="uid://y78tntiedyy8" path="res://assets/textures/piston_base.png" id="1_vnmsg"]
+[ext_resource type="Texture2D" uid="uid://bhdrne68fn44f" path="res://assets/textures/piston_color.png" id="2_m152t"]
+[ext_resource type="Texture2D" uid="uid://bxmsrt2syqymg" path="res://assets/textures/piston_head.png" id="3_3ney3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hc15g"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m152t"]
+size = Vector2(16, 12)
+
+[node name="Piston" type="StaticBody2D"]
+script = ExtResource("1_m152t")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_hc15g")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("1_vnmsg")
+
+[node name="Color" type="Sprite2D" parent="."]
+position = Vector2(0, 5.5)
+texture = ExtResource("2_m152t")
+
+[node name="Mark" type="Marker2D" parent="."]
+position = Vector2(0, -2)
+
+[node name="Head" type="AnimatableBody2D" parent="."]
+position = Vector2(0, -4)
+
+[node name="Head" type="Sprite2D" parent="Head"]
+texture = ExtResource("3_3ney3")
+
+[node name="Collision" type="CollisionShape2D" parent="Head"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_m152t")
