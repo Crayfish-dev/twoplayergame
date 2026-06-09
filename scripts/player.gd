@@ -63,6 +63,7 @@ var tracking: bool = false
 
 var other_player: Player = null
 var other_pl_distance: float = 0.0
+var in_acid: bool = false
 
 var last_safe_position: Vector2 = Vector2.ZERO
 var _safe_position_candidate: Vector2 = Vector2.ZERO
@@ -70,8 +71,9 @@ var _grounded_time: float = 0.0
 var is_invulnerable: bool = false
 var _invulnerability_timer: float = 0.0
 var on_wall: bool = false
+var current_control: ControlPanel = null
 
-const SAFE_POSITION_CONFIRM_TIME := 1.0
+const SAFE_POSITION_CONFIRM_TIME := 0.5
 
 signal on_landed
 signal on_facing_direction_changed(new_dir: int)
@@ -128,11 +130,21 @@ func _physics_process(delta: float) -> void:
 			if visual_nodes:
 				visual_nodes.modulate.a = 1.0
 
-	if is_on_floor() and abs(velocity.x) <= max_speed:
-		_grounded_time += delta
-		_safe_position_candidate = global_position
-		if _grounded_time >= SAFE_POSITION_CONFIRM_TIME:
-			last_safe_position = _safe_position_candidate
+	if is_on_floor() and abs(velocity.x) <= max_speed and not in_acid:
+		var on_moss := false
+		for i in get_slide_collision_count():
+			var col := get_slide_collision(i)
+			if col.get_collider() is TileMapLayer and col.get_collider().name == "MossTileMap":
+				on_moss = true
+				break
+
+		if not on_moss:
+			_grounded_time += delta
+			_safe_position_candidate = global_position
+			if _grounded_time >= SAFE_POSITION_CONFIRM_TIME:
+				last_safe_position = _safe_position_candidate
+		else:
+			_grounded_time = 0.0
 	else:
 		_grounded_time = 0.0
 
@@ -160,6 +172,7 @@ func _die() -> void:
 	is_invulnerable = true
 	_invulnerability_timer = invulnerability_duration
 	_start_invulnerability_flash()
+	in_acid = false
 
 func _start_invulnerability_flash() -> void:
 	if visual_nodes == null:

@@ -47,6 +47,7 @@ func _physics_process(delta: float) -> void:
 	_update_hand(delta)
 	_update_wheel(delta)
 	flipping_off = Input.is_action_pressed("F")
+	if $VisualNodes/WallCast.is_colliding() and not is_on_floor(): on_wall = true
 	_animate_hand()
 
 func _update_brain(delta: float) -> void:
