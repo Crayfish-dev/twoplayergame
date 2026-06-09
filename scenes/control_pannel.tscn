@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuqiord1bsoht"]
+
+[ext_resource type="Script" uid="uid://dtvyd6yg1k46g" path="res://scripts/control_pannel.gd" id="1_j0ddd"]
+[ext_resource type="Texture2D" uid="uid://d3q1ul1yuodxw" path="res://assets/textures/control_panel.png" id="2_032jx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_032jx"]
+size = Vector2(32, 20)
+
+[node name="ControlPannel" type="Area2D"]
+script = ExtResource("1_j0ddd")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_032jx")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_032jx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
