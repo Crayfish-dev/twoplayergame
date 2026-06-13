@@ -41,3 +41,5 @@ func _lower() -> void:
 			connection.open_by(self)
 		if connection is Piston:
 			connection.extend()
+		if connection is ThinPipe:
+			connection.deactivate()

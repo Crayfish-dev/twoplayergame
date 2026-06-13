@@ -1,4 +1,4 @@
-# Door.gd
+# Door.gd, complicate login ngl
 extends StaticBody2D
 class_name Door
 

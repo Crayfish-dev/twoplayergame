@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3 uid="uid://cgrrr6a2pvjsx"]
+
+[ext_resource type="Script" uid="uid://ch0grok8u3itb" path="res://scripts/thin_pipe.gd" id="1_evkwj"]
+[ext_resource type="Texture2D" uid="uid://re0fagnefwll" path="res://assets/textures/thin_acid_pipe.png" id="2_paic3"]
+[ext_resource type="Texture2D" uid="uid://swslujpxcrtb" path="res://assets/textures/thin_acid_pipe_color.png" id="3_paic3"]
+[ext_resource type="Texture2D" uid="uid://frxi4blklggb" path="res://assets/textures/acid_ball.png" id="4_hphgn"]
+
+[sub_resource type="Curve" id="Curve_evkwj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.930657, 1), 0.0, 0.0, 0, 0, Vector2(0.99635, 0.486381), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_hphgn"]
+offsets = PackedFloat32Array(0.0246914, 0.654321, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4acxt"]
+gradient = SubResource("Gradient_hphgn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hphgn"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(2.5, 0, 0)
+angle_min = -720.0
+angle_max = 720.0
+spread = 90.0
+initial_velocity_min = 46.51
+initial_velocity_max = 54.27
+gravity = Vector3(0, 10, 0)
+scale_min = 0.1
+scale_max = 0.2
+color_ramp = SubResource("GradientTexture1D_4acxt")
+
+[node name="ThinPipe" type="Node2D"]
+script = ExtResource("1_evkwj")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_paic3")
+offset = Vector2(-8, 0)
+
+[node name="GettStart" type="Marker2D" parent="."]
+position = Vector2(-15, 1)
+
+[node name="Gett" type="Line2D" parent="."]
+points = PackedVector2Array(-15, 1)
+width = 2.5
+width_curve = SubResource("Curve_evkwj")
+default_color = Color(0, 0.996078, 0, 1)
+
+[node name="DeathCast" type="RayCast2D" parent="."]
+position = Vector2(-15, 1)
+target_position = Vector2(-51, 0)
+
+[node name="Color" type="Sprite2D" parent="."]
+position = Vector2(-8, 0)
+texture = ExtResource("3_paic3")
+
+[node name="PointParticles" type="GPUParticles2D" parent="."]
+position = Vector2(-25, 0)
+amount = 5
+texture = ExtResource("4_hphgn")
+lifetime = 0.2
+trail_lifetime = 0.5
+trail_sections = 2
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_hphgn")

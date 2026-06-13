@@ -27,6 +27,7 @@ class_name Player
 @export_group("Wall Jump")
 @export var wall_jump_horizontal_velocity: float = 220.0
 @export var wall_jump_vertical_velocity: float = -300.0
+@export var moss_wall_max_vertical_speed: float = 40.0
 
 @export_group("Squash and Stretch")
 @export var jump_stretch: float = 0.2
@@ -72,6 +73,7 @@ var is_invulnerable: bool = false
 var _invulnerability_timer: float = 0.0
 var on_wall: bool = false
 var current_control: ControlPanel = null
+var on_moss: bool = false
 
 const SAFE_POSITION_CONFIRM_TIME := 0.5
 
@@ -131,7 +133,7 @@ func _physics_process(delta: float) -> void:
 				visual_nodes.modulate.a = 1.0
 
 	if is_on_floor() and abs(velocity.x) <= max_speed and not in_acid:
-		var on_moss := false
+
 		for i in get_slide_collision_count():
 			var col := get_slide_collision(i)
 			if col.get_collider() is TileMapLayer and col.get_collider().name == "MossTileMap":
@@ -150,9 +152,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	if is_on_wall_only_side() and can_wall_jump:
-		velocity.y = clamp(velocity.y, -default_max_vertical_speed, wall_max_vertical_speed)
-		on_wall = true
+	if is_on_wall_only_side() and can_wall_jump and on_wall:
+		var fall_cap := moss_wall_max_vertical_speed if on_moss else wall_max_vertical_speed
+		velocity.y = clamp(velocity.y, -default_max_vertical_speed, fall_cap)
 	else:
 		velocity.y = clamp(velocity.y, -default_max_vertical_speed, default_max_vertical_speed)
 		on_wall = false
@@ -266,7 +268,7 @@ func _handle_jump() -> void:
 	if _jump_buffer_timer > 0.0:
 		if can_jump and _coyote_timer > 0.0:
 			jump()
-		elif can_wall_jump and is_on_wall() and !is_on_floor():
+		elif can_wall_jump and is_on_wall() and !is_on_floor() and on_wall:
 			wall_jump()
 
 	if Input.is_action_just_released("space"):
