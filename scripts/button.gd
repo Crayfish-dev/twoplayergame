@@ -57,3 +57,8 @@ func _set_pressed(is_pressed: bool) -> void:
 				connection.extend()
 			else:
 				connection.retract()
+		if connection is ThinPipe:
+			if is_pressed:
+				connection.deactivate()
+			else:
+				connection.activate()

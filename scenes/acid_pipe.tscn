@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dla8q3mexn0rp"]
+
+[ext_resource type="Texture2D" uid="uid://bu5k46i11bytr" path="res://assets/textures/acid_pipe.png" id="1_jegdh"]
+[ext_resource type="Script" uid="uid://b0xcpwlpi3viy" path="res://scripts/acid_pipe.gd" id="1_jl17u"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_jl17u"]
+properties/0/path = NodePath("Sprite:scale")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="AcidPipe" type="Node2D"]
+script = ExtResource("1_jl17u")
+projectile_speed = 450.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(1, 0)
+texture = ExtResource("1_jegdh")
+offset = Vector2(-8, 0)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_jl17u")
+
+[node name="AcidBallSpawn" type="Marker2D" parent="."]
+position = Vector2(-14, 0)
+
+[node name="DebugLine" type="Line2D" parent="."]
+rotation = -0.273891
+points = PackedVector2Array(-13.4782, -3.78671, -966.577, -271.561)
+width = 1.0
+default_color = Color(1, 0, 0, 1)

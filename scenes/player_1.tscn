@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bbinacuhwe2vu"]
+[gd_scene load_steps=17 format=3 uid="uid://bbinacuhwe2vu"]
 
 [ext_resource type="Script" uid="uid://d3kprcfcyke3c" path="res://scripts/player_1.gd" id="1_gneq0"]
 [ext_resource type="Texture2D" uid="uid://ch8ndm87k5k8f" path="res://assets/textures/player1.png" id="2_gneq0"]
@@ -8,9 +8,6 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gneq0"]
 radius = 4.0
 height = 16.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7tsm"]
-size = Vector2(17, 16)
 
 [sub_resource type="Animation" id="Animation_wqd30"]
 length = 0.001
@@ -73,6 +70,96 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_qgfdq"]
+resource_name = "climb"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualNodes/HandJoint1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.77078]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualNodes/HandJoint1/HandJoint2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.50945]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualNodes/HandJoint1/HandJoint2/Hand:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_cyakk"]
+resource_name = "flip_off"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualNodes/HandJoint1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-2.54756]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualNodes/HandJoint1/HandJoint2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.902129]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualNodes/HandJoint1/HandJoint2/Hand:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualNodes/HandJoint1/HandJoint2/Hand:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.0715097]
 }
 
 [sub_resource type="Animation" id="Animation_vod78"]
@@ -229,96 +316,6 @@ tracks/3/keys = {
 "values": [1]
 }
 
-[sub_resource type="Animation" id="Animation_qgfdq"]
-resource_name = "climb"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VisualNodes/HandJoint1:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-2.77078]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("VisualNodes/HandJoint1/HandJoint2:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-1.50945]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("VisualNodes/HandJoint1/HandJoint2/Hand:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
-}
-
-[sub_resource type="Animation" id="Animation_cyakk"]
-resource_name = "flip_off"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VisualNodes/HandJoint1:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-2.54756]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("VisualNodes/HandJoint1/HandJoint2:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-0.902129]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("VisualNodes/HandJoint1/HandJoint2/Hand:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [3]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("VisualNodes/HandJoint1/HandJoint2/Hand:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-0.0715097]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jkihx"]
 _data = {
 &"RESET": SubResource("Animation_wqd30"),
@@ -421,6 +418,10 @@ texture = ExtResource("2_gneq0")
 flip_h = true
 hframes = 4
 
+[node name="WallCast" type="RayCast2D" parent="VisualNodes"]
+position = Vector2(0, -10)
+target_position = Vector2(9, 0)
+
 [node name="HandJoint1" type="Sprite2D" parent="VisualNodes"]
 position = Vector2(-7, -8)
 texture = ExtResource("3_vod78")
@@ -445,13 +446,6 @@ flip_h = true
 flip_v = true
 hframes = 4
 frame = 2
-
-[node name="PullArea" type="Area2D" parent="VisualNodes"]
-position = Vector2(0, -10)
-
-[node name="Shape" type="CollisionShape2D" parent="VisualNodes/PullArea"]
-position = Vector2(7.5, 2)
-shape = SubResource("RectangleShape2D_f7tsm")
 
 [node name="ArmJointAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
